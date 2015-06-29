@@ -11,8 +11,8 @@ In the open-multinet (aka. SFA) world, user and testbed management are decoupled
 Of course, at some point, user management APIs and aggregate managers must cooperate. In open-multinet, this happens happens through x509 certificates issued to users through the user management API. Therefore, aggregate managers must be configured to recognize some x509 certificates as valid. 
 
 This tutorial will guide you through the steps required to build an aggregate manager (AM) using the Reference implementation written in the context of the GENI project, and available at https://github.com/GENI-NSF/geni-tools. It will do so by explaining how to use the delegate mechanism built into that code base to write an AM essentially as a plugin of the reference code base. The work to do is therefore two-fold : 
-# write the code of the plugin,
-# configure the reference code base for your plugin and the x509 certificates it expects 
+1 write the code of the plugin,
+1 configure the reference code base for your plugin and the x509 certificates it expects 
 
 The aim of this approach is to be able to benefit from functionalities and updates to geni-tools (start up scripts, configuration options, changes and bug fixes in the low-level parts of the open-multinet protocol), while keeping the codebase for testbed specific parts of your aggregate manager separate.  
 
