@@ -52,8 +52,9 @@ This first part of the tutorial will guide to the point you have a working dummy
 + Create a certificate for your aggregate manager
 + Create a user certificate to ease debuggin
 + configure geni-tools 
-++ use your delegate
-++ trust your certificate authority
+
+    + use your delegate
+    + trust your certificate authority
 
 The quick way of doing this is to customize the file named `Vagrantfile` with facts for your testbed, and to run
 ```shell
