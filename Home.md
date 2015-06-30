@@ -26,14 +26,24 @@ Morevover, we have chosen in this tutorial to run all code inside a VM, and more
 Finally, little effort has been directed towards providing means to update your implementation if the reference code of this tutorial is updated. You could fork this repo, clone it or copy the main files. It is up to you to devise a way of keeping track of updates in the bootstrap code while still being able to commit your work in a possibly private git repository. The tutorial will suggest cloning this repo, and working in a branch that is pushed to an other repo, but this should not be understood as a canonical or even a recommended way of working. 
 
 ## Tutorial
+### Pre-requisites
+In this tutorial, we will suppose you have a working installation of vagrant and virtualbox. It is perfectly possible to benefit from instructions here if you prefer working from a python installation on your workstation, that you will customize to support geni-tools code. Here are teh 2 main arguments for the vagrant approach.
+
++ It limits the amount of changes require on developper workstations. This is very useful if you have more than one development project, that might have conflicting requirements.
++ It eases the transition from the development version of your work to a version running on your tesbed, as the development VM can be made very close to the VM used to deploy. Of course, this only applies if you expect to deploy the result of your work on a VM.
+
 ### Getting a copy of the reference code
+In this tutorial, we will suppose you created a copy of the bootstrap code using the clone-branch model
+
 ```shell
     git clone https://github.com/dmargery/bootstrap-geni-am.git
     git branch <my_testbed>    # create a branch for your testbed
     git checkout <my_testbed>  # move into that branch
     git remote add downstream <repo_for_your_code> #link this repo to the repo where you'll be pushing the code of your Aggregate Manager
     git branch -u downstream/master # link the branch we checked out to to our repo
+```
 
+If you are going to host the code of your Aggregate Manager on github, you'll probably be better of forking the repo and setting https://github.com/dmargery/bootstrap-geni-am.git as upstream. A word of warning though about hosting on github : your aggregate manager will probably need to carry some secrets (certificates, ssh keys or login/password) to be able to interact with your testbed. Avoid pushing those to github.
 
 ### Getting ready
 This first part of the tutorial will guide to the point you have a working dummy AM delegate that runs code under your control and is configured with names and certificates for your testbed. The two main steps required here are:
