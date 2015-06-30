@@ -85,7 +85,7 @@ If generation of the vagrant box was successful, these will be tailored to your 
     gcf-am.py --api-version 3 -c /etc/geni-tools-delegate/gcf_config
 ```
 
-In a second shell, we will check that everything is properly configured with
+In a second shell, we will check that everything is properly configured by attempting an access from the VM with
 ```shell
     vagrant ssh
     sudo apt-get install curl --yes
@@ -106,127 +106,35 @@ You should get some xml back as a result, such as
 <name>geni_api</name>
 <value><int>3</int></value>
 </member>
-<member>
-<name>code</name>
-<value><struct>
-<member>
-<name>am_type</name>
-<value><string>gcf</string></value>  
-</member>
-<member>
-<name>geni_code</name>
-<value><int>0</int></value>
-</member>
-<member>
-<name>am_code</name>
-<value><int>0</int></value>
-</member>
-</struct></value>
-</member>
-<member>
-<name>value</name>
-<value><struct>
-<member>
-<name>geni_ad_rspec_versions</name>  
-<value><array><data>
-<value><struct>
-<member>
-<name>type</name>
-<value><string>GENI</string></value> 
-</member>
-<member>
-<name>version</name>
-<value><string>3</string></value>
-</member>
-<member>
-<name>namespace</name>
-<value><string>http://www.geni.net/resources/rspec/3</string></value>
-</member>
-<member>
-<name>extensions</name>
-<value><array><data>
-</data></array></value>
-</member>
-<member>
-<name>schema</name>
-<value><string>http://www.geni.net/resources/rspec/3/ad.xsd</string></value>
-</member>
-</struct></value>
-</data></array></value>
-</member>
-<member>
-<name>geni_request_rspec_versions</name>
-<value><array><data>
-<value><struct>
-<member>
-<name>type</name>
-<value><string>GENI</string></value> 
-</member>
-<member>
-<name>version</name>
-<value><string>3</string></value>
-</member>
-<member>
-<name>namespace</name>
-<value><string>http://www.geni.net/resources/rspec/3</string></value>
-</member>
-<member>
-<name>extensions</name>
-<value><array><data>
-</data></array></value>
-</member>
-<member>
-<name>schema</name>
-<value><string>http://www.geni.net/resources/rspec/3/request.xsd</string></value>
-</member>
-</struct></value>
-</data></array></value>
-</member>
-<member>
-<name>geni_am_type</name>
-<value><string>gcf</string></value>  
-</member>
-<member>
-<name>geni_api</name>
-<value><int>3</int></value>
-</member>
-<member>
-<name>geni_api_versions</name>
-<value><struct>
-<member>
-<name>3</name>
-<value><string>https://192.168.150.51:5001/</string></value>
-</member>
-</struct></value>
-</member>
-<member>
-<name>geni_am_code</name>
-<value><string>2.10</string></value> 
-</member>
-<member>
-<name>geni_credential_types</name>   
-<value><array><data>
-<value><struct>
-<member>
-<name>geni_version</name>
-<value><string>3</string></value>
-</member>
-<member>
-<name>geni_type</name>
-<value><string>geni_sfa</string></value>
-</member>
-</struct></value>
-</data></array></value>
-</member>
-</struct></value>
-</member>
-</struct></value>
+...
+</struct>
 </param>
 </params>
 </methodResponse>
 ```
+We will now check from the workstation : 
+```shell
+    #first three commands to extract the debug credentials from 
+    # the VM
+    vagrant ssh
+    cp usercert.pem userkey.pem /vagrant
+    exit
+    curl -kni https://192.168.150.51:5001 -d '<?xml version="1.0" encoding="ISO-8859-1"?><methodCall><methodName>GetVersion</methodName><params></params></methodCall>' --cert usercert.pem:SomeDebugPassForJoe --key userkey.pem
+```
+
+If you have a successful result, well done : you have working aggregate manager setup and running in the vagrant VM, running code under your control, in `src/testbed.py`.
 
 ### Access to your testbed
+Of course, the bootsrap delegate in `src/testbed.py` does not do anything. In fact, even its code to check credentials will not work without proper SFA credentials and some work on the code. We'll see how to change this in the *Giving access to others* paragraph.
+
+But before this, you will need to make sure the code running as your boostrap aggregate manager can access the testbed it gives access to. This of course depends on the security model for the existing APIs to access and control your testbed. This tutorial cannot help you much, because most of the work depends on your local configuration.  
+
+- For testbeds whose security model is based on network reachability (the control plane of the testbed is in a private subnet, all machines in that subnet are trusted), you'll need to find a way to either mock the testbed for development, create a tunnel (ssh, vpn) between the development machine and the testbed it needs to control, or develop with a VM on the trusted network.
+- For testbeds whose security model is based on authenticated https access, you'll need to push the required credentials in the vagrant VM.
+- For testbeds whose control plane is based on ssh access to machines, you'll need to push all required keys to the vagrant VM
+
+The boostrap code has an example of getting parameters from a configuration file, most notably to get the endpoint(s) the aggregate manager will be interacting with. It is up to you to use this facility to be able to write code to interact with your testbed. I cannot wirte much more about this topic in this tutorial.  
+
 
 ### Giving access to others
 ### Unit tests
