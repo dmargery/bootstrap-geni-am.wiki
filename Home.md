@@ -29,8 +29,8 @@ Finally, little effort has been directed towards providing means to update your 
 ### Getting ready
 This first part of the tutorial will guide to the point you have a working dummy AM delegate that runs code under your control and is configured with names and certificates for your testbed. The two main steps required here are
 
-1 generate certificates
-2 configure geni-tools to use your delegate
++1 generate certificates
++2 configure geni-tools to use your delegate
 
 ### Access to your testbed
 
