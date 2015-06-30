@@ -14,7 +14,7 @@ We will create a CA with backing files in /opt/localCA
     chown -R 0755 /opt/localCA
     /bin/echo "01"> /opt/localCA/serial
     touch /opt/localCA/index.txt
-     "Generate certificate authority
+    #Generate certificate authority
     cd /opt
     /usr/bin/openssl req -new -x509 -days 3650 -keyform PEM -keyout /opt/localCA/private/cakey.pem -outform PEM -out /opt/localCA/certs/ca.pem -passout file:/etc/ssl/secret -batch -subj "${x509_base_subj}/CN=local_ca/emailAddress=${am_staff_mail}"
     #x509_base_subj is in the form /C=FR/ST=Bretagne/L=Rennes/O=Inria/OU=<my_testbed>
