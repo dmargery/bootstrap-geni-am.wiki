@@ -150,7 +150,12 @@ If you now restart your aggregate manager, you will be able to check in the outp
 ```shell
    INFO:cred-verifier:Will accept credentials signed by any of 2 root certs found in /etc/geni-tools-delegate/certs/trusted_roots/: ['/etc/geni-tools-delegate/certs/trusted_roots/iminds.pem', '/etc/geni-tools-delegate/certs/trusted_roots/ca.pem']
 ```
-```
+
+You are now ready to configure a standard SFA client to use your aggregate manager.
+
 ### Client tools for the development
+In this part of the tutorial, we will be used a component of the [jFed](https://jfed.iminds.be) suite of tools to access our aggregate manager. We will specifically use the probe GUI. Please refer to installation instructions on the web site. For this tutorial, I have [downloaded the jar](http://jfed.iminds.be/download/), and I started it with ```java -jar /home/dmargery/Fed4FIRE/jFed-probGUI.jar```
+
+
 
 ### Unit tests
