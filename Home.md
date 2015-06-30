@@ -46,12 +46,19 @@ In this tutorial, we will suppose you created a copy of the bootstrap code using
 If you are going to host the code of your Aggregate Manager on github, you'll probably be better of forking the repo and setting https://github.com/dmargery/bootstrap-geni-am.git as upstream. A word of warning though about hosting on github : your aggregate manager will probably need to carry some secrets (certificates, ssh keys or login/password) to be able to interact with your testbed. Avoid pushing those to github.
 
 ### Getting ready
-This first part of the tutorial will guide to the point you have a working dummy AM delegate that runs code under your control and is configured with names and certificates for your testbed. The two main steps required here are:
+This first part of the tutorial will guide to the point you have a working dummy AM delegate that runs code under your control and is configured with names and certificates for your testbed. The main steps required here are:
 
++ Create a certificate authority for your testbed
++ Create a certificate for your aggregate manager
++ Create a user certificate to ease debuggin
++ configure geni-tools 
+++ use your delegate
+++ trust your certificate authority
 
-+ generate certificates
-+ configure geni-tools to use your delegate
-
+The quick way of doing this is to customize the file named `Vagrantfile` with facts for your testbed, and to run
+```shell
+vagrant up --provision
+```
 
 
 ### Access to your testbed
