@@ -16,6 +16,12 @@ This tutorial will guide you through the steps required to build an aggregate ma
 - write the code of the plugin,
 - configure the reference code base for your plugin and the x509 certificates it expects 
 
+The alternatives are:
+
+- use a software stack to run your testbed that already implements the aggregate manager API, such a FITeagle or Emulab. 
+- write a plugin for SFAWrap (python) or for AMsoil. 
+- (not recommended) write your own modified XML-RPC stack to handle client authentication over https in a way the client certificate passed to the functions called is verified with the client https certificate, and handle geni certificate verification.  
+
 
 The aim of this approach is to be able to benefit from functionalities and updates to geni-tools (start up scripts, configuration options, changes and bug fixes in the low-level parts of the open-multinet protocol), while keeping the codebase for testbed specific parts of your aggregate manager separate.  
 
