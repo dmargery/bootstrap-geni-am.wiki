@@ -59,7 +59,7 @@ The quick way of doing this is to customize the file named `Vagrantfile` with fa
 ```shell
 vagrant up --provision
 ```
-The more complex way is also document in the [Generating CA, AM certificate and user certificate using openssl](https://github.com/dmargery/bootstrap-geni-am/wiki/Generating-CA,-AM-certificate-and-user-certificate-using-openssl) page of this wiki
+The more complex way is also documented in the [Generating CA, AM certificate and user certificate using openssl](https://github.com/dmargery/bootstrap-geni-am/wiki/Generating-CA,-AM-certificate-and-user-certificate-using-openssl) page of this wiki
 
 ### Access to your testbed
 
