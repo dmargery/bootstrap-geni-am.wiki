@@ -66,8 +66,20 @@ The quick way of doing this is to customize the file named `Vagrantfile` with fa
 ```shell
 vagrant up --provision
 ```
-The more complex way is also documented in the [Generating CA, AM certificate and user certificate using openssl](https://github.com/dmargery/bootstrap-geni-am/wiki/Generating-CA,-AM-certificate-and-user-certificate-using-openssl) page of this wiki
+The more complex way is also documented in the [Generating CA, AM certificate and user certificate using openssl](https://github.com/dmargery/bootstrap-geni-am/wiki/Generating-CA,-AM-certificate-and-user-certificate-using-openssl) page of this wiki.
 
+You can now connect to the vagrant box to check a few key files:
+```shell
+   vagrant ssh
+``` 
+
+In `/etc/geni-tools-delegate/` you'll find
+
+- the configuration file for geni-tools
+- your aggregate manager cert (`am-cert.pem`), in `certs`
+- the certificate authorities your aggregate manager will trust, in `certs/trusted_roots`. For now you should only find a copy of your local ca certificate. 
+ 
+If generation of the vagrant box was successful, these you be tailored to your choices, as defined in the `Vagrantfile`. 
 ### Access to your testbed
 
 ### Giving access to others
