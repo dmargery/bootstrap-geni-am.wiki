@@ -122,10 +122,10 @@ We will now check from the workstation :
     curl -kni https://192.168.150.51:5001 -d '<?xml version="1.0" encoding="ISO-8859-1"?><methodCall><methodName>GetVersion</methodName><params></params></methodCall>' --cert usercert.pem:SomeDebugPassForJoe --key userkey.pem
 ```
 
-If you have a successful result, well done : you have working aggregate manager setup and running in the vagrant VM, running code under your control, in `src/testbed.py`.
+If you have a successful result, well done : you have a working aggregate manager setup and running in the vagrant VM, running code under your control, in `src/testbed.py`.
 
 ### Access to your testbed
-Of course, the bootsrap delegate in `src/testbed.py` does not do anything. In fact, even its code to check credentials will not work without proper SFA credentials and some work on the code. We'll see how to change this in the *Giving access to others* paragraph.
+Of course, the bootsrap delegate in `src/testbed.py` does not do anything. In fact, even its code to check credentials will not work without proper SFA credentials and some work on the code. We'll see how to change this in the [Giving access to others](#giving-access-to-others paragraph).
 
 But before this, you will need to make sure the code running as your boostrap aggregate manager can access the testbed it gives access to. This of course depends on the security model for the existing APIs to access and control your testbed. This tutorial cannot help you much, because most of the work depends on your local configuration.  
 
@@ -135,6 +135,22 @@ But before this, you will need to make sure the code running as your boostrap ag
 
 The boostrap code has an example of getting parameters from a configuration file, most notably to get the endpoint(s) the aggregate manager will be interacting with. It is up to you to use this facility to be able to write code to interact with your testbed. I cannot wirte much more about this topic in this tutorial.  
 
-
 ### Giving access to others
+The next step, even for development, is to configure your aggregate manager to recognize geni credentials (these are x509 certificates) as valid credentials to interact with it. In this step we will configure the aggregate manager to recognize at least your credentials as valid, so you can interact with your AM in development using real world credentials. Remember, this tutorial is built on the idea that you won't be running your own clearinghouse or slice authority, because you already have access to one. In this step we will add this as a root of trust for your aggregate manager. If the url of your slice authority is https://www.wall2.ilabt.iminds.be:12369/protogeni/xmlrpc/sa (find this in your credentials. I do this by reading the output of ```openssl x509 -in ~/.ssl/geni_cert.pem -text```), run 
+```shell
+   #get the certificate from the server
+   echo -n | openssl s_client -connect www.wilab2.ilabt.iminds.be:12369 | sed -n '/BEGIN/,/END/p' > iminds.pem
+   #upload it to the trusted roots
+   vagrant ssh
+   cp /vagrant/iminds.pem /etc/geni-tools-delegate/certs/trusted_roots/
+```
+
+If you now restart your aggregate manager, you will be able to check in the output that it now recognises 2  authorities as roots of trust 
+
+```shell
+   INFO:cred-verifier:Will accept credentials signed by any of 2 root certs found in /etc/geni-tools-delegate/certs/trusted_roots/: ['/etc/geni-tools-delegate/certs/trusted_roots/iminds.pem', '/etc/geni-tools-delegate/certs/trusted_roots/ca.pem']
+```
+```
+### Client tools for the development
+
 ### Unit tests
