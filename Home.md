@@ -51,7 +51,7 @@ This first part of the tutorial will guide to the point you have a working dummy
 + Create a certificate authority for your testbed
 + Create a certificate for your aggregate manager
 + Create a user certificate to ease debuggin
-+ configure geni-tools 
++ configure geni-tools to
 
     + use your delegate
     + trust your certificate authority
