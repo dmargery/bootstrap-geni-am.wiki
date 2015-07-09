@@ -43,10 +43,18 @@ In this tutorial, we will suppose you created a copy of the bootstrap code using
 
 ```shell
     git clone https://github.com/dmargery/bootstrap-geni-am.git
+    cd bootstrap-geni-am
     git branch <my_testbed>    # create a branch for your testbed
     git checkout <my_testbed>  # move into that branch
     git remote add downstream <repo_for_your_code> #link this repo to the repo where you'll be pushing the code of your Aggregate Manager
     git branch -u downstream/master # link the branch we checked out to to our repo
+```
+You'll also need a copy of the reference code. This tutorial relies on cgf version 2.10, yet unreleased.
+
+```shell
+    cd .. #work out of the boostrap code directory
+    git clone https://github.com:GENI-NSF/geni-tools.git
+    cd bootstrap-geni-am
 ```
 
 If you are going to host the code of your Aggregate Manager on github, you'll probably be better of forking the repo and setting https://github.com/dmargery/bootstrap-geni-am.git as upstream. A word of warning though about hosting on github : your aggregate manager will probably need to carry some secrets (certificates, ssh keys or login/password) to be able to interact with your testbed. Avoid pushing those to github.
@@ -56,7 +64,7 @@ This first part of the tutorial will guide to the point you have a working dummy
 
 + Create a certificate authority for your testbed
 + Create a certificate for your aggregate manager
-+ Create a user certificate to ease debuggin
++ Create a user certificate to ease debugging
 + configure geni-tools to
 
     + use your delegate
