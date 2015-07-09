@@ -3,7 +3,7 @@ This documentation is aimed at developers needing to expose a testbed using the 
 
 We will first discuss general considerations, to help developers evaluate whether the approach explained here is well suited to their use-case.
 
-We will then guide developers into creating a working development environment for code available here, including information about where to look to for support.
+We will then guide developers into creating a working development environment for code available here, including information about where to look too for support.
 
 ## Chosen Approach
 In the open-multinet (aka. SFA) world, user and testbed management are decoupled activities. It is possible to implement the testbed specific part of the API, the aggregate manager API, without bothering with user management. This is what this documentation is about.
