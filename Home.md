@@ -49,11 +49,13 @@ In this tutorial, we will suppose you created a copy of the bootstrap code using
     git remote add downstream <repo_for_your_code> #link this repo to the repo where you'll be pushing the code of your Aggregate Manager
     git branch -u downstream/master # link the branch we checked out to to our repo
 ```
-You'll also need a copy of the reference code. This tutorial relies on cgf version 2.10, yet unreleased.
+You'll also need a copy of the reference code. This tutorial relies on cgf version 2.10, yet unreleased. Make sure you are using the develop branch
 
 ```shell
     cd .. #work out of the boostrap code directory
     git clone https://github.com:GENI-NSF/geni-tools.git
+    git branch #should be develop
+    git checkout develop #if previous call gave an unexpected result
     cd bootstrap-geni-am
 ```
 
