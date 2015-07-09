@@ -92,6 +92,7 @@ In `/etc/geni-tools-delegate/` you'll find
 If generation of the vagrant box was successful, these will be tailored to your choices, as defined in the `Vagrantfile`. You can now start the empty Aggregate Manager
 
 ```shell
+    cd /vagrant/src
     gcf-am.py --api-version 3 -c /etc/geni-tools-delegate/gcf_config
 ```
 
