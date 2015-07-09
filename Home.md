@@ -33,10 +33,10 @@ Finally, little effort has been directed towards providing means to update your 
 
 ## Tutorial
 ### Pre-requisites
-In this tutorial, we will suppose you have a working installation of vagrant and virtualbox. It is perfectly possible to benefit from instructions here if you prefer working from a python installation on your workstation, that you will customize to support geni-tools code. Here are teh 2 main arguments for the vagrant approach.
+In this tutorial, we will suppose you have a working installation of vagrant and virtualbox. It is perfectly possible to benefit from instructions here if you prefer working from a python installation on your workstation, that you will customize to support geni-tools code. Here are the 2 main arguments for the vagrant approach.
 
-+ It limits the amount of changes require on developper workstations. This is very useful if you have more than one development project, that might have conflicting requirements.
-+ It eases the transition from the development version of your work to a version running on your tesbed, as the development VM can be made very close to the VM used to deploy. Of course, this only applies if you expect to deploy the result of your work on a VM.
++ It limits the amount of changes required on developper workstations. This is very useful if you have more than one development project, that might have conflicting requirements.
++ It eases the transition from the development version of your work to a version running on your testbed, as the development VM can be made very close to the VM used to deploy. Of course, this only applies if you expect to deploy the result of your work on a VM.
 
 ### Getting a copy of the reference code
 In this tutorial, we will suppose you created a copy of the bootstrap code using the clone-branch model
