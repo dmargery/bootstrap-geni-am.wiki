@@ -147,13 +147,13 @@ But before this, you will need to make sure the code running as your boostrap ag
 The boostrap code has an example of getting parameters from a configuration file, most notably to get the endpoint(s) the aggregate manager will be interacting with. It is up to you to use this facility to be able to write code to interact with your testbed. I cannot write much more about this topic in this tutorial.  
 
 ### Giving access to others
-The next step, even for development, is to configure your aggregate manager to recognize geni credentials (these are x509 certificates) as valid credentials to interact with it. In this step we will configure the aggregate manager to recognize at least your credentials as valid, so you can interact with your AM in development using real world credentials. Remember, this tutorial is built on the idea that you won't be running your own clearinghouse or slice authority, because you already have access to one. In this step we will add this as a root of trust for your aggregate manager. If the url of your slice authority is https://www.wall2.ilabt.iminds.be:12369/protogeni/xmlrpc/sa (find this in your credentials. I do this by reading the output of ```openssl x509 -in ~/.ssl/geni_cert.pem -text```, and looking at the `Authority Information Access` section), run 
+The next step, even for development, is to configure your aggregate manager to recognize geni credentials (these are x509 certificates) as valid credentials to interact with it. In this step we will configure the aggregate manager to recognize at least your credentials as valid, so you can interact with your AM in development using real world credentials. Remember, this tutorial is built on the idea that you won't be running your own clearinghouse or slice authority, because you already have access to one. In this step we will add this as a root of trust for your aggregate manager. You can attempt to find the url of your slice authority in your credentials. I do this by reading the output of ```openssl x509 -in ~/.ssl/geni_cert.pem -text```, and looking at the `Authority Information Access` section. But this will only give you access to the certificate used by the server for ssl connections, which is not necessarily the certificate used to sign user credentials. You'll need to find the details of this second certificate by your own means. The one I have for Fed4FIRE is located at http://users.atlantis.ugent.be/bvermeul/wall2.pem
 ```shell
-   #get the certificate from the server
-   echo -n | openssl s_client -connect www.wall2.ilabt.iminds.be:12369 | sed -n '/BEGIN/,/END/p' > iminds.pem
+   #get the certificate 
+   wget http://users.atlantis.ugent.be/bvermeul/wall2.pem
    #upload it to the trusted roots
    vagrant ssh
-   cp /vagrant/iminds.pem /etc/geni-tools-delegate/certs/trusted_roots/
+   cp /vagrant/wall2.pem /etc/geni-tools-delegate/certs/trusted_roots/
 ```
 
 If you now restart your aggregate manager, you will be able to check in the output that it now recognises 2  authorities as roots of trust 
