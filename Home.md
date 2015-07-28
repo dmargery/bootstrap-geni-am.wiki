@@ -167,6 +167,6 @@ You are now ready to configure a standard SFA client to use your aggregate manag
 ### Client tools for the development
 In this part of the tutorial, we will be used a component of the [jFed](https://jfed.iminds.be) suite of tools to access our aggregate manager. We will specifically use the probe GUI. Please refer to installation instructions on the web site. For this tutorial, I have [downloaded the jar](http://jfed.iminds.be/download/), and I started it with ```java -jar /home/dmargery/Fed4FIRE/jFed-probGUI.jar```
 
-You can view the process for a fake Grid'5000 am in [this video](https://people.rennes.inria.fr/David.Margery/Fed4FIRE/bootstrap-geni-am-register-in-jFed.ogv)
+You can view the process to register a development am (for Grid'5000 in this demo) in [this video](https://people.rennes.inria.fr/David.Margery/Fed4FIRE/bootstrap-geni-am-register-in-jFed.ogv), and then you [can see how to use it](https://people.rennes.inria.fr/David.Margery/Fed4FIRE/bootstrap-geni-am-use-jFed-probe.ogv)
 
 ### Unit tests
