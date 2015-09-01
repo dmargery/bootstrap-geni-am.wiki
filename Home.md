@@ -48,6 +48,7 @@ In this tutorial, we will suppose you created a copy of the bootstrap code using
     git checkout <my_testbed>  # move into that branch
     git remote add downstream <repo_for_your_code> #link this repo to the repo where you'll be pushing the code of your Aggregate Manager
     git branch -u downstream/master # link the branch we checked out to to our repo
+    git mv gcf_testbedname_plugin gcf_<your testsbed's name>_plugin
 ```
 You'll also need a copy of the reference code. This tutorial relies on cgf version 2.10, yet unreleased. Make sure you are using the develop branch
 
