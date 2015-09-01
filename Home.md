@@ -53,7 +53,8 @@ You'll also need a copy of the reference code. This tutorial relies on cgf versi
 
 ```shell
     cd .. #work out of the boostrap code directory
-    git clone https://github.com:GENI-NSF/geni-tools.git
+    git clone https://github.com/GENI-NSF/geni-tools.git
+    cd geni-tools
     git branch #should be develop
     git checkout develop #if previous call gave an unexpected result
     cd bootstrap-geni-am
