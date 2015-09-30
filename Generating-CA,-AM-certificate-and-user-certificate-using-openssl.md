@@ -2,7 +2,12 @@
 These instructions are difficult to keep up to date. If any fail, please refer to the puppet recipes in the repository. 
 
 ## Generating the CA
-We will create a CA with backing files in /opt/localCA
+We will create a CA with backing files in /opt/localCA. We first need a password to protect the CA, saved in /etc/ssl/secret
+```shell
+    echo "random_passord" > /etc/ssl/secret
+    chmod 0600 /etc/ssl/secret
+
+We then generate a private key and the ca
 ```shell
     mkdir /opt/localCA
     mkdir /opt/localCA/private
@@ -11,16 +16,14 @@ We will create a CA with backing files in /opt/localCA
     mkdir /opt/localCA/conf
     mkdir /opt/localCA/export
     mkdir /opt/localCA/csr
-    chown -R 0755 /opt/localCA
-    /bin/echo "01"> /opt/localCA/serial
+    echo "01" > /opt/localCA/serial # look into -create_serial option of openssl for a more robust option
+    chmod -R 0755 /opt/localCA
     touch /opt/localCA/index.txt
     #Generate certificate authority
     cd /opt
     /usr/bin/openssl req -new -x509 -days 3650 -keyform PEM -keyout /opt/localCA/private/cakey.pem -outform PEM -out /opt/localCA/certs/ca.pem -passout file:/etc/ssl/secret -batch -subj "${x509_base_subj}/CN=local_ca/emailAddress=${am_staff_mail}"
     #x509_base_subj is in the form /C=FR/ST=Bretagne/L=Rennes/O=Inria/OU=<my_testbed>
     #am_staff_mail
-```
-
 
 ## Generating the AM certificate
 Default certificate generation scripts for openssl are not able to generate certificates with 
