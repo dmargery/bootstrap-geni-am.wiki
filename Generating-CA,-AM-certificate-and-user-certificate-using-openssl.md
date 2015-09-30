@@ -7,6 +7,7 @@ We will create a CA with backing files in /opt/localCA. We first need a password
     echo "random_passord" > /etc/ssl/secret
     chmod 0600 /etc/ssl/secret
 
+
 We then generate a private key and the ca
 ```shell
     mkdir /opt/localCA
@@ -29,6 +30,16 @@ We then generate a private key and the ca
 Default certificate generation scripts for openssl are not able to generate certificates with 
 - 'X509v3 Subject Alternative Name'   
 - 'X509v3 Extended Key Usage'
-You will need to change the default openssl configuration files to do so
+You will need to change the default openssl configuration files to do so.
+We first need a password to protect the AM certificate, saved in /etc/geni-tools-delegate/secret
+```shell
+    echo "random_passord" > /etc/geni-tools-delegate/secret
+    chmod 0600 /etc/geni-tools-delegate/secret
 
+
+We then generate a certificate request:
+```shell
+    /usr/bin/openssl req -new -keyform PEM -keyout /etc/geni-tools-delegate/certs/am-key.pem -outform PEM -out /etc/geni-tools-delegate/certs/am-csr.pem -nodes -passin file:/etc/geni-tools-delegate/secret  -batch -subj \"${x509_base_subj}/CN=${fqdn}/emailAddress=${am_staff_mail}\"
+    #with x509_base_subj and am_staff_mail as previously and
+    #fqdn aggregate manager name
 ## Generating the user certificate
