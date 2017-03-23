@@ -133,10 +133,10 @@ We will now check from the workstation :
     curl -kni https://192.168.150.51:5001 -d '<?xml version="1.0" encoding="ISO-8859-1"?><methodCall><methodName>GetVersion</methodName><params></params></methodCall>' --cert usercert.pem:SomeDebugPassForJoe --key userkey.pem
 ```
 
-If you have a successful result, well done : you have a working aggregate manager setup and running in the vagrant VM, running code under your control, in `src/testbed.py`.
+If you have a successful result, well done : you have a working aggregate manager setup and running in the vagrant VM, running code under your control, in `testbed-delegate/testbed.py`.
 
 ### Access to your testbed
-Of course, the bootstrap delegate in `src/testbed.py` does not do anything. In fact, even its code to check credentials will not work without proper SFA credentials and some work on the code. We'll see how to change this in the [Giving access to others](#giving-access-to-others paragraph).
+Of course, the bootstrap delegate in `testbed-delegate/testbed.py` does not do anything. In fact, even its code to check credentials will not work without proper SFA credentials and some work on the code. We'll see how to change this in the [Giving access to others](#giving-access-to-others paragraph).
 
 But before this, you will need to make sure the code running as your bootstrap aggregate manager can access the testbed it gives access to. This of course depends on the security model for the existing APIs to access and control your testbed. This tutorial cannot help you much, because most of the work depends on your local configuration.  
 
@@ -152,8 +152,7 @@ The next step, even for development, is to configure your aggregate manager to r
    #get the certificate, from bootstrap working dir (mounted as /vagrant in the VM) 
    wget http://users.atlantis.ugent.be/bvermeul/wall2.pem
    #upload it to the trusted roots
-   vagrant ssh
-   cp /vagrant/wall2.pem /etc/geni-tools-delegate/certs/trusted_roots/
+   vagrant ssh -- cp /opt/gcf-testbed-delegate/wall2.pem /etc/geni-tools/certs/trusted_roots
 ```
 
 If you now restart your aggregate manager, you will be able to check in the output that it now recognises 2  authorities as roots of trust 
@@ -165,6 +164,6 @@ If you now restart your aggregate manager, you will be able to check in the outp
 You are now ready to configure a standard SFA client to use your aggregate manager.
 
 ### Client tools for the development
-In this part of the tutorial, we will be used a component of the [jFed](https://jfed.iminds.be) suite of tools to access our aggregate manager. We will specifically use the probe GUI. Please refer to installation instructions on the web site. For this tutorial, I have [downloaded the jar](http://jfed.iminds.be/download/), and I started it with ```java -jar /home/dmargery/Fed4FIRE/jFed-probGUI.jar```
+In this part of the tutorial, we will be using a component of the [jFed](https://jfed.iminds.be) suite of tools to access our aggregate manager. We will specifically use the probe GUI. Please refer to installation instructions on the web site. For this tutorial, I have [downloaded the jar](http://jfed.iminds.be/download/), and I started it with ```java -jar /home/dmargery/Fed4FIRE/jFed-probGUI.jar```
 
 You can view the process to register a development am (for Grid'5000 in this demo) in [this video](https://people.rennes.inria.fr/David.Margery/Fed4FIRE/bootstrap-geni-am-register-in-jFed.ogv), and then you [can see how to use it](https://people.rennes.inria.fr/David.Margery/Fed4FIRE/bootstrap-geni-am-use-jFed-probe.ogv)
