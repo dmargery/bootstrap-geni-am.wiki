@@ -164,6 +164,8 @@ If you now restart your aggregate manager, you will be able to check in the outp
 You are now ready to configure a standard SFA client to use your aggregate manager.
 
 ### Client tools for the development
-In this part of the tutorial, we will be using a component of the [jFed](https://jfed.iminds.be) suite of tools to access our aggregate manager. We will specifically use the probe GUI. Please refer to installation instructions on the web site. For this tutorial, I have [downloaded the jar](http://jfed.iminds.be/download/), and I started it with ```java -jar /home/dmargery/Fed4FIRE/jFed-probGUI.jar```
+In this part of the tutorial, we will be using a component of the [jFed](https://jfed.iminds.be) suite of tools to access our aggregate manager. We will specifically use the probe GUI. Please refer to installation instructions on the web site. For this tutorial, I have [configured the debian repo](http://jfed.iminds.be/download/), and I started the probe with ```jFed-Probe```
 
-You can view the process to register a development am (for Grid'5000 in this demo) in [this video](https://people.rennes.inria.fr/David.Margery/Fed4FIRE/bootstrap-geni-am-register-in-jFed.ogv), and then you [can see how to use it](https://people.rennes.inria.fr/David.Margery/Fed4FIRE/bootstrap-geni-am-use-jFed-probe.ogv)
+Then you can simply request that the probe calls a local aggregate manager with a self-signed certificate as in this picture:![JFed-Probe using https://192.168.150.51:5001 as custom endpoint](https://people.rennes.inria.fr/David.Margery/Fed4FIRE/jFed-Probe_on_VM.png)
+
+You can view the old process to register a development am (for Grid'5000 in this demo) in [this video](https://people.rennes.inria.fr/David.Margery/Fed4FIRE/bootstrap-geni-am-register-in-jFed.ogv), and then you [can see how to use it](https://people.rennes.inria.fr/David.Margery/Fed4FIRE/bootstrap-geni-am-use-jFed-probe.ogv)
