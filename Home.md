@@ -48,7 +48,7 @@ In this tutorial, we will suppose you created a copy of the bootstrap code using
     git checkout <my_testbed>  # move into that branch
     git remote add downstream <repo_for_your_code> #link this repo to the repo where you'll be pushing the code of your Aggregate Manager
     git branch -u downstream/master # link the branch we checked out to our repo
-    git mv gcf_testbedname_plugin gcf_<your testsbed's name>_plugin
+    git mv testbed-delegate <your testsbed's name>-delegate
 ```
 You'll also need a copy of the reference code. This tutorial relies on geni-tools (previously gcf) version 2.10, yet unreleased. Make sure you are using the develop branch
 
@@ -85,7 +85,7 @@ You can now connect to the vagrant box to check a few key files:
    vagrant ssh
 ``` 
 
-In `/etc/geni-tools-delegate/` you'll find
+In `/etc/geni-tools/` you'll find
 
 - the configuration file for geni-tools
 - your aggregate manager cert (`am-cert.pem`), in `certs`
@@ -94,8 +94,8 @@ In `/etc/geni-tools-delegate/` you'll find
 If generation of the vagrant box was successful, these will be tailored to your choices, as defined in the `Vagrantfile`. You can now start the empty Aggregate Manager
 
 ```shell
-    cd /vagrant/gcf_testbedname_plugin
-    gcf-am.py --api-version 3 -c /etc/geni-tools-delegate/gcf_config
+    cd /opt/gcf-testbed-delegate
+    gcf-am.py --api-version 3 -c /etc/geni-tools/gcf_config
 ```
 
 In a second shell, we will check that everything is properly configured by attempting an access from the VM with
