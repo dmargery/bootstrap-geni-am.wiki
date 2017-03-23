@@ -127,11 +127,9 @@ You should get some xml back as a result, such as
 ```
 We will now check from the workstation : 
 ```shell
-    #first three commands to extract the debug credentials from 
-    # the VM
-    vagrant ssh
-    cp usercert.pem userkey.pem /vagrant
-    exit
+    # first a command to extract the debug credentials from 
+    # the VM to the current directory
+    vagrant ssh -- cp usercert.pem userkey.pem /opt/gcf-testbed-delegate/
     curl -kni https://192.168.150.51:5001 -d '<?xml version="1.0" encoding="ISO-8859-1"?><methodCall><methodName>GetVersion</methodName><params></params></methodCall>' --cert usercert.pem:SomeDebugPassForJoe --key userkey.pem
 ```
 
